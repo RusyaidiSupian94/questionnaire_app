@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QuestionnaireApi.Services;
+using Api.Services;
 
-namespace QuestionnaireApi.Data;
+namespace Api.Data;
 
 public static class DbInitializer
 {
@@ -13,6 +13,7 @@ public static class DbInitializer
         var log = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("DbInitializer");
 
         await EnsureSchemaAsync(db, log);
+        await EnsureRolesAsync(db);
         await SeedEmailTemplatesAsync(db);
         await SeedSuperAdminAsync(db, cfg, log);
     }
@@ -41,6 +42,17 @@ public static class DbInitializer
         }
     }
 
+    /// <summary>The schema script seeds these, but re-check so a half-created database is repaired.</summary>
+    private static async Task EnsureRolesAsync(AppDbContext db)
+    {
+        foreach (var (code, name) in new[] { ("SUPER_ADMIN", "Super Admin"), ("ADMIN", "Admin") })
+        {
+            if (!await db.Roles.AnyAsync(r => r.Code == code))
+                db.Roles.Add(new Role { Code = code, Name = name });
+        }
+        await db.SaveChangesAsync();
+    }
+
     private static async Task SeedEmailTemplatesAsync(AppDbContext db)
     {
         var defaults = new (string Type, string Subject, string Body)[]
@@ -66,35 +78,73 @@ public static class DbInitializer
         await db.SaveChangesAsync();
     }
 
+    /// <summary>
+    /// Creates the first super admin. Steps run one at a time so each row has a real id before it is referenced:
+    /// department, position, user, employee, and only then the SUPER_ADMIN row in mapping_role with that employee_id.
+    /// Safe to run on every start: it also repairs a super admin employee that is missing its role.
+    /// </summary>
     private static async Task SeedSuperAdminAsync(AppDbContext db, IConfiguration cfg, ILogger log)
     {
-        if (await db.Users.AnyAsync()) return;
+        var superRole = await db.Roles.FirstAsync(r => r.Code == "SUPER_ADMIN");
 
-        var email = cfg["Seed:SuperAdmin:Email"];
+        // Someone already holds the role: nothing to do.
+        if (await db.MappingRoles.AnyAsync(m => m.RoleId == superRole.Id)) return;
+
+        var email = cfg["Seed:SuperAdmin:Email"]?.Trim().ToLowerInvariant();
         var password = cfg["Seed:SuperAdmin:Password"];
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
-            log.LogWarning("No users exist and Seed:SuperAdmin is not configured. No super admin was created.");
+            log.LogWarning("No super admin exists and Seed:SuperAdmin is not configured. None was created.");
             return;
         }
 
-        var dept = await db.Departments.FirstOrDefaultAsync() ?? new Department { Name = "General" };
-        var pos = await db.Positions.FirstOrDefaultAsync() ?? new Position { Name = "Administrator" };
-        var role = await db.Roles.FirstAsync(r => r.Code == "SUPER_ADMIN");
+        await using var tx = await db.Database.BeginTransactionAsync();
 
-        var user = new User { Email = email.Trim().ToLowerInvariant(), PasswordHash = PasswordHasher.Hash(password) };
-        var emp = new Employee
+        var employee = await db.Employees.FirstOrDefaultAsync(e => e.Email == email);
+        if (employee == null)
         {
-            User = user,
-            Department = dept,
-            Position = pos,
-            EmployeeNo = cfg["Seed:SuperAdmin:EmployeeNo"] ?? "SA001",
-            Name = cfg["Seed:SuperAdmin:Name"] ?? "Super Admin",
-            Email = user.Email
-        };
-        emp.Roles.Add(new MappingRole { RoleId = role.Id });
-        db.Employees.Add(emp);
+            var dept = await db.Departments.FirstOrDefaultAsync();
+            if (dept == null)
+            {
+                dept = new Department { Name = "General" };
+                db.Departments.Add(dept);
+                await db.SaveChangesAsync();
+            }
+
+            var pos = await db.Positions.FirstOrDefaultAsync();
+            if (pos == null)
+            {
+                pos = new Position { Name = "Administrator" };
+                db.Positions.Add(pos);
+                await db.SaveChangesAsync();
+            }
+
+            var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+            if (user == null)
+            {
+                user = new User { Email = email, PasswordHash = PasswordHasher.Hash(password) };
+                db.Users.Add(user);
+                await db.SaveChangesAsync();
+            }
+
+            employee = new Employee
+            {
+                UserId = user.Id,
+                DepartmentId = dept.Id,
+                PositionId = pos.Id,
+                EmployeeNo = cfg["Seed:SuperAdmin:EmployeeNo"] ?? "SA001",
+                Name = cfg["Seed:SuperAdmin:Name"] ?? "Super Admin",
+                Email = email
+            };
+            db.Employees.Add(employee);
+            await db.SaveChangesAsync();   // employee.Id is now the real database id
+        }
+
+        // Default role for the super admin employee, using the saved employee id.
+        db.MappingRoles.Add(new MappingRole { EmployeeId = employee.Id, RoleId = superRole.Id });
         await db.SaveChangesAsync();
-        log.LogWarning("Seeded super admin {Email}. Change the password after first login.", user.Email);
+
+        await tx.CommitAsync();
+        log.LogWarning("Seeded super admin {Email} (employee_id={EmployeeId}). Change the password after first login.", email, employee.Id);
     }
 }

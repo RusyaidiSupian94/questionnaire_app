@@ -1,8 +1,8 @@
 using System.Security.Cryptography;
 using System.Text;
-using QuestionnaireApi.Data;
+using Api.Data;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 public class AccountService(AppDbContext db, EmailService email, IConfiguration cfg)
 {

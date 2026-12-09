@@ -72,7 +72,7 @@ CREATE TABLE mapping_role (
     employee_id INTEGER NOT NULL REFERENCES employee(id),
     role_id     INTEGER NOT NULL REFERENCES role(id),
     created_at  TEXT    NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (employee_id, role_id) REFERENCES mapping_answer(employee_id, role_id)
+    UNIQUE (employee_id, role_id)
 );
 CREATE INDEX ix_mapping_role_role ON mapping_role(role_id);
 
@@ -123,7 +123,7 @@ CREATE TABLE mapping_answer (
     sort_order  INTEGER NOT NULL DEFAULT 0,
     is_correct  INTEGER NOT NULL DEFAULT 0 CHECK (is_correct IN (0,1)),
     score       REAL,
-    FOREIGN KEY (question_id, answer_id) REFERENCES mapping_answer(question_id, answer_id)
+    UNIQUE (question_id, answer_id)
 );
 CREATE INDEX ix_mapping_answer_answer ON mapping_answer(answer_id);
 

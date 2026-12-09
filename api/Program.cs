@@ -4,9 +4,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using QuestionnaireApi.Data;
-using QuestionnaireApi.Endpoints;
-using QuestionnaireApi.Services;
+using Api.Data;
+using Api.Endpoints;
+using Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var cfg = builder.Configuration;

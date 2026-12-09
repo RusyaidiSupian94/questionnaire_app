@@ -1,4 +1,4 @@
-namespace QuestionnaireApi.Data;
+namespace Api.Data;
 
 public class User
 {

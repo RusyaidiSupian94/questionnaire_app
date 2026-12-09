@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 /// <summary>
 /// Adds the title and the "Bearer" JWT scheme to the OpenAPI document so Swagger UI shows an Authorize button.

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 /// <summary>All DateTime values are UTC. SQLite returns them with Kind=Unspecified, so always write a trailing "Z".</summary>
 public class UtcDateTimeConverter : JsonConverter<DateTime>

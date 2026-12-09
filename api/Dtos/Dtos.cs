@@ -1,4 +1,4 @@
-namespace QuestionnaireApi;
+namespace Api;
 
 public record LoginRequest(string Email, string Password);
 public record SetPasswordRequest(string Token, string Password);

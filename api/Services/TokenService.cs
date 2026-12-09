@@ -2,9 +2,9 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
-using QuestionnaireApi.Data;
+using Api.Data;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 public class TokenService(IConfiguration cfg)
 {

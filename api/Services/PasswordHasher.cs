@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 /// <summary>PBKDF2-SHA256. Stored format: v1.{iterations}.{saltBase64}.{hashBase64}</summary>
 public static class PasswordHasher

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using QuestionnaireApi.Data;
-using QuestionnaireApi.Services;
+using Api.Data;
+using Api.Services;
 
-namespace QuestionnaireApi.Endpoints;
+namespace Api.Endpoints;
 
 public static class EmailEndpoints
 {

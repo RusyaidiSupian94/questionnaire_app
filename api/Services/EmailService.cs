@@ -4,9 +4,9 @@ using MailKit.Security;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using MimeKit;
-using QuestionnaireApi.Data;
+using Api.Data;
 
-namespace QuestionnaireApi.Services;
+namespace Api.Services;
 
 public class EmailService(AppDbContext db, IDataProtectionProvider dataProtection, ILogger<EmailService> log)
 {

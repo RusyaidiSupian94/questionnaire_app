@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using QuestionnaireApi.Data;
+using Api.Data;
 
-namespace QuestionnaireApi.Endpoints;
+namespace Api.Endpoints;
 
 /// <summary>
 /// Reports are built from the batch's own questions, so columns and charts follow whatever the admin set up.

@@ -1,9 +1,9 @@
 using System.Security.Claims;
 using Microsoft.EntityFrameworkCore;
-using QuestionnaireApi.Data;
-using QuestionnaireApi.Services;
+using Api.Data;
+using Api.Services;
 
-namespace QuestionnaireApi.Endpoints;
+namespace Api.Endpoints;
 
 /// <summary>Endpoints used by the logged-in employee who opened the link from the email.</summary>
 public static class RespondEndpoints
