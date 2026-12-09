@@ -24,6 +24,14 @@ Step To Add
 8 - Run command "flutter run -d web-server --web-port 8080"
 9 - Run command "flutter build web"
 
+Remove auto create port
+1. Buka GitHub Codespaces.
+2. Tekan Ctrl + Shift + P.
+3. Taip Preferences: Open User Settings (JSON).
+4. Klik pilihan tersebut.
+5. Fail settings.json akan dibuka.
+6. Add " "remote.autoForwardPorts": false "
+
 Step Untuk sqlLite3
 1 - untuk check data perlu using command sqlite3 databasename
 2 - run 3 command ".headers on", ".mode column", and ".tables"
