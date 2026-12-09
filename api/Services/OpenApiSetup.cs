@@ -16,6 +16,10 @@ internal sealed class ApiDocumentTransformer : IOpenApiDocumentTransformer
         document.Info.Version = "v1";
         document.Info.Description = "Log masuk melalui POST /api/auth/login, salin nilai 'token', kemudian tekan Authorize dan tampal token itu.";
 
+        // Relative server: Swagger UI calls whatever origin the page was opened from.
+        // The generated default (http://localhost:5000) breaks behind a proxy such as Codespaces.
+        document.Servers = new List<OpenApiServer> { new OpenApiServer { Url = "/" } };
+
         document.Components ??= new OpenApiComponents();
         document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
         document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
