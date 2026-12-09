@@ -73,12 +73,20 @@ class _RespondPageState extends State<RespondPage> {
     try {
       final res = await Api.put('/api/respond/${widget.token}', {'answers': answers, 'submit': submit});
       if (!mounted) return;
-      showMsg(context, submit ? 'Jawapan dihantar. Terima kasih.' : 'Draf disimpan.');
       setState(() => _data!['submission'] = {'status': res['status'], 'submittedAt': res['submittedAt']});
+      if (submit) {
+        await alertBox(context, icon: 'success', title: 'Terima kasih', text: 'Jawapan anda telah dihantar.');
+      } else {
+        showMsg(context, 'Draf disimpan.');
+      }
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _problems = e.errors);
-      showMsg(context, e.message, error: true);
+      if (e.errors.isNotEmpty) {
+        await alertBox(context, icon: 'warning', title: e.message, lines: e.errors);
+      } else {
+        showMsg(context, e.message, error: true);
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

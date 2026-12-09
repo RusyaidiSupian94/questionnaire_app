@@ -177,7 +177,7 @@ class _TemplatesTabState extends State<_TemplatesTab> {
   }
 
   Future<void> _removeOverride() async {
-    if (_override == null || !await confirmDialog(context, 'Buang template khas batch ini dan guna default?')) return;
+    if (_override == null || !await confirmDialog(context, 'Buang template khas batch ini dan guna default?', okLabel: 'Buang', danger: true)) return;
     if (!mounted) return;
     final res = await guard(context, () => Api.delete('/api/email/contents/${_override!['id']}'));
     if (res != null && mounted) await _loadContents();

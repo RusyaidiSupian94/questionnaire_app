@@ -1,14 +1,60 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'api.dart';
+import 'swal.dart';
 
+/// Small SweetAlert2 toast (top right). Falls back to a SnackBar if SweetAlert2 is not loaded.
 void showMsg(BuildContext context, String message, {bool error = false}) {
-  final messenger = ScaffoldMessenger.of(context);
-  messenger.hideCurrentSnackBar();
-  messenger.showSnackBar(SnackBar(
-    content: Text(message),
-    backgroundColor: error ? Theme.of(context).colorScheme.error : null,
-  ));
+  swalFire({
+    'toast': true,
+    'position': 'top-end',
+    'icon': error ? 'error' : 'success',
+    'title': message,
+    'showConfirmButton': false,
+    'timer': error ? 5000 : 3000,
+    'timerProgressBar': true,
+  }).catchError((Object _) {
+    if (!context.mounted) return const SwalResult();
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(SnackBar(
+      content: Text(message),
+      backgroundColor: error ? Theme.of(context).colorScheme.error : null,
+    ));
+    return const SwalResult();
+  });
+}
+
+/// Centered SweetAlert2 popup with an OK button. [icon]: success | error | warning | info | question.
+Future<void> alertBox(
+  BuildContext context, {
+  required String title,
+  String? text,
+  List<String> lines = const [],
+  String icon = 'info',
+}) async {
+  final html = StringBuffer();
+  if (text != null) html.write('<p>${swalEscape(text)}</p>');
+  if (lines.isNotEmpty) {
+    html.write('<ul style="text-align:left;font-size:0.9em">');
+    for (final l in lines) {
+      html.write('<li>${swalEscape(l)}</li>');
+    }
+    html.write('</ul>');
+  }
+  try {
+    await swalFire({'icon': icon, 'title': title, 'html': html.toString(), 'confirmButtonText': 'OK'});
+  } catch (_) {
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(title),
+        content: Text([?text, ...lines].join('\n')),
+        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+      ),
+    );
+  }
 }
 
 /// Runs [action]; on API failure shows the message and returns null.
@@ -23,7 +69,27 @@ Future<T?> guard<T>(BuildContext context, Future<T> Function() action) async {
   return null;
 }
 
-Future<bool> confirmDialog(BuildContext context, String message, {String okLabel = 'Ya'}) async {
+/// SweetAlert2 confirmation. Use [danger] for deletes: warning icon, red button, and Cancel is the default focus.
+Future<bool> confirmDialog(BuildContext context, String message, {String okLabel = 'Ya', bool danger = false}) async {
+  try {
+    final r = await swalFire({
+      'title': message,
+      'icon': danger ? 'warning' : 'question',
+      'showCancelButton': true,
+      'confirmButtonText': okLabel,
+      'cancelButtonText': 'Batal',
+      'reverseButtons': true,
+      'focusCancel': danger,
+      if (danger) 'confirmButtonColor': '#d33',
+    });
+    return r.confirmed;
+  } catch (_) {
+    if (!context.mounted) return false;
+    return _flutterConfirm(context, message, okLabel);
+  }
+}
+
+Future<bool> _flutterConfirm(BuildContext context, String message, String okLabel) async {
   final res = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(

@@ -64,7 +64,7 @@ class _QuestionsTab extends StatelessWidget {
   }
 
   Future<void> _delete(BuildContext context, Json q) async {
-    if (!await confirmDialog(context, 'Padam soalan ini?')) return;
+    if (!await confirmDialog(context, 'Padam soalan ini?', okLabel: 'Padam', danger: true)) return;
     if (!context.mounted) return;
     final res = await guard(context, () => Api.delete('/api/questions/${q['id']}'));
     if (res != null && context.mounted) {
@@ -345,18 +345,12 @@ class _RecipientsTabState extends State<_RecipientsTab> {
     setState(() => _busy = false);
     if (res == null) return;
     final errors = List<String>.from(res['errors'] as List);
-    await showDialog<void>(
-      context: context,
-      builder: (c) => AlertDialog(
-        title: const Text('Keputusan penghantaran'),
-        content: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Berjaya: ${res['sent']} / ${res['total']}'),
-            if (errors.isNotEmpty) ...[const SizedBox(height: 8), const Text('Gagal:'), for (final e in errors) Text('• $e', style: const TextStyle(fontSize: 12))],
-          ]),
-        ),
-        actions: [FilledButton(onPressed: () => Navigator.pop(c), child: const Text('Tutup'))],
-      ),
+    final total = res['total'] as int;
+    await alertBox(
+      context,
+      icon: errors.isEmpty ? (total == 0 ? 'info' : 'success') : 'warning',
+      title: total == 0 ? 'Tiada penerima untuk dihantar' : 'Berjaya: ${res['sent']} / $total',
+      lines: errors,
     );
     _refresh();
   }
@@ -431,7 +425,7 @@ class _RecipientsTabState extends State<_RecipientsTab> {
                           tooltip: 'Buang',
                           icon: const Icon(Icons.delete_outline),
                           onPressed: () async {
-                            if (!await confirmDialog(context, 'Buang ${r['name']} daripada batch ini?')) return;
+                            if (!await confirmDialog(context, 'Buang ${r['name']} daripada batch ini?', okLabel: 'Buang', danger: true)) return;
                             if (!context.mounted) return;
                             final ok = await guard(context, () => Api.delete('/api/batches/${widget.batchId}/invitations/${r['id']}'));
                             if (ok != null) reload();
@@ -480,7 +474,7 @@ class _SettingsTab extends StatelessWidget {
             icon: const Icon(Icons.delete_forever),
             label: const Text('Padam batch (hanya draf tanpa jemputan)'),
             onPressed: () async {
-              if (!await confirmDialog(context, 'Padam batch ini?')) return;
+              if (!await confirmDialog(context, 'Padam batch ini?', okLabel: 'Padam', danger: true)) return;
               if (!context.mounted) return;
               final res = await guard(context, () => Api.delete('/api/batches/${batch['id']}'));
               if (res != null && context.mounted) Navigator.pop(context);

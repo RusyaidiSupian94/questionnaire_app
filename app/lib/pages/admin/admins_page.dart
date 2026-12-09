@@ -49,7 +49,7 @@ class _AdminsPageState extends State<AdminsPage> {
   }
 
   Future<void> _remove(Json e) async {
-    if (!await confirmDialog(context, 'Buang role admin daripada ${e['name']}?')) return;
+    if (!await confirmDialog(context, 'Buang role admin daripada ${e['name']}?', okLabel: 'Buang', danger: true)) return;
     if (!mounted) return;
     final res = await guard(context, () => Api.delete('/api/admins/${e['id']}'));
     if (res != null && mounted) setState(() => _key++);
