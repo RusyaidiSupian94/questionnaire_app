@@ -14,11 +14,11 @@
   "portsAttributes": {
     "5073": {
       "label": ".NET Web API",
-      "onAutoForward": "notify"
+      "onAutoForward": "ignore"
     },
     "5173": {
       "label": "Flutter Web",
-      "onAutoForward": "openBrowser"
+      "onAutoForward": "ignore"
     }
   },
 
