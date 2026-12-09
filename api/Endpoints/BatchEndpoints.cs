@@ -112,6 +112,56 @@ public static class BatchEndpoints
             return Results.Ok(new { message = "Batch dipadam." });
         });
 
+        // Copies a batch with its active questions, options (answers, correct flags, scores) and its own email templates.
+        // The copy is a draft with no recipients and no responses. Dates are only copied if given in the request.
+        g.MapPost("/{id:int}/copy", async (int id, CopyBatchRequest? r, ClaimsPrincipal me, AppDbContext db) =>
+        {
+            var src = await db.Batches.FirstOrDefaultAsync(b => b.Id == id);
+            if (src == null) return Results.NotFound();
+            if (r?.StartAt != null && r.EndAt != null && r.EndAt < r.StartAt)
+                return Results.BadRequest(new { message = "Tarikh tamat mesti selepas tarikh mula." });
+            var questions = await db.Questions.Where(q => q.BatchId == id && q.IsActive)
+                .Include(q => q.Options).OrderBy(q => q.SortOrder).ThenBy(q => q.Id).ToListAsync();
+            var templates = await db.EmailContents.Where(c => c.BatchId == id).ToListAsync();
+            var copy = new Batch
+            {
+                Title = string.IsNullOrWhiteSpace(r?.Title) ? $"{src.Title} (salinan)" : r!.Title!.Trim(),
+                Description = src.Description,
+                StartAt = r?.StartAt,
+                EndAt = r?.EndAt,
+                Status = "draft",
+                IsScored = src.IsScored,
+                CreatedBy = me.UserId()
+            };
+            foreach (var q in questions)
+            {
+                copy.Questions.Add(new Question
+                {
+                    Text = q.Text,
+                    Type = q.Type,
+                    SortOrder = q.SortOrder,
+                    IsRequired = q.IsRequired,
+                    MaxScore = q.MaxScore,
+                    // Answers come from the shared library, so the copy points at the same answer rows.
+                    Options = q.Options.Select(o => new MappingAnswer
+                    {
+                        AnswerId = o.AnswerId,
+                        SortOrder = o.SortOrder,
+                        IsCorrect = o.IsCorrect,
+                        Score = o.Score
+                    }).ToList()
+                });
+            }
+            await using var tx = await db.Database.BeginTransactionAsync();
+            db.Batches.Add(copy);
+            await db.SaveChangesAsync();
+            foreach (var t in templates)
+                db.EmailContents.Add(new EmailContent { BatchId = copy.Id, Type = t.Type, Subject = t.Subject, Body = t.Body });
+            await db.SaveChangesAsync();
+            await tx.CommitAsync();
+            return Results.Ok(new { copy.Id, questionCount = questions.Count });
+        });
+
         // ---- questions
         g.MapPost("/{id:int}/questions", async (int id, QuestionRequest r, AppDbContext db) =>
         {
