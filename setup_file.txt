@@ -1,0 +1,52 @@
+Step create devcontainer
+1 - Create folder with name ".devcontainer"
+2 - Create in folder ".devcontainer" file name "devcontainer.json", "Dockerfile" and "post-create.sh"
+3 - Press "Ctrl + Shift + P", then search "Codespace: Rebuild Container" (this step need to run for new codespace)
+
+Step To Add Program in api folder
+1 - Check .Net version using command terminal, type "dotnet --version" and "dotnet --info"
+2 - Now go to root repos using command "cd /workspace/repo_name"
+3 - Create folder placement api using command "mkdir folder_name"
+4 - Go to assign folder using command "cd folder_name"
+5 - Run command "dotnet new webapi"
+6 - Run command "dotnet restore" and "dotnet build"
+7 - To run webapi is using command "dotnet run"
+8 - The on url add "/weatherforecast" then it will show json "weatherforecast"
+
+Step To Add 
+1 - Check Flutter version using command in terminal, type "flutter --version" and "dart --version"
+2 - Run command "flutter doctor" got warning like "Android SDK", "Android Studio", "Chrome", and "Linux desktop", it normal
+3 - Run command "flutter devices", then run "flutter config --enable-web", it change enable-web to true
+4 - Now go to root repos using command "cd /workspace/repo_name"
+5 - Create folder placement app using command "mkdir folder_name"
+6 - Go to assign folder using command "cd folder_name"
+7 - Run command "flutter create ."
+8 - Run command "flutter run -d web-server --web-port 8080"
+9 - Run command "flutter build web"
+
+Step Untuk sqlLite3
+1 - untuk check data perlu using command sqlite3 databasename
+2 - run 3 command ".headers on", ".mode column", and ".tables"
+3 - then it will show list of tables
+4 - then can write query on it
+5 - to quit write command ".quit"
+
+
+Setup SMTP
+Smtp__Enabled=true
+Smtp__Host=smtp.gmail.com
+Smtp__Port=587
+Smtp__UseSsl=false
+Smtp__Username="your-email@gmail.com"
+Smtp__Password="your-16-digit-app-password"
+Smtp__FromEmail="your-email@gmail.com"
+Smtp__FromName="Flutter Auth Api"
+
+
+RUN
+dotnet run --urls "http://0.0.0.0:5073"
+
+flutter run -d web-server \
+  --web-hostname 0.0.0.0 \
+  --web-port 5173 \
+  --dart-define=API_BASE_URL=https://scaling-space-invention-grjvrpjgrqw3969g-5073.app.github.dev/
