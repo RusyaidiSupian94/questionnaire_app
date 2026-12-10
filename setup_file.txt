@@ -52,9 +52,15 @@ Smtp__FromName="Flutter Auth Api"
 
 
 RUN
-dotnet run --urls "http://0.0.0.0:5073"
+dotnet run --urls http://0.0.0.0:5073
 
 flutter run -d web-server \
   --web-hostname 0.0.0.0 \
   --web-port 5173 \
-  --dart-define=API_BASE_URL=https://scaling-space-invention-grjvrpjgrqw3969g-5073.app.github.dev/
+  --dart-define=API_BASE_URL=https://automatic-robot-w445q6x5jrc9wpv-5073.app.github.dev
+
+
+Login super admin
+| Email | Kata laluan |
+|---|---|
+| `superadmin@example.com` | `ChangeMe123!` |
