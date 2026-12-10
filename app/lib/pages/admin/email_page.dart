@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../api.dart';
 import '../../widgets.dart';
@@ -78,28 +78,28 @@ class _SmtpFormState extends State<_SmtpForm> {
     return Constrained(
       maxWidth: 560,
       child: ListView(padding: const EdgeInsets.all(16), children: [
-        TextField(controller: _host, decoration: const InputDecoration(labelText: 'SMTP host', border: OutlineInputBorder())),
+        TextField(controller: _host, decoration: const InputDecoration(labelText: 'SMTP host')),
         const SizedBox(height: 12),
-        TextField(controller: _port, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Port (587 STARTTLS / 465 SSL)', border: OutlineInputBorder())),
+        TextField(controller: _port, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Port (587 STARTTLS / 465 SSL)')),
         SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Guna TLS/SSL'), value: _tls, onChanged: (v) => setState(() => _tls = v)),
-        TextField(controller: _user, decoration: const InputDecoration(labelText: 'Username (kosongkan jika tiada auth)', border: OutlineInputBorder())),
+        TextField(controller: _user, decoration: const InputDecoration(labelText: 'Username (kosongkan jika tiada auth)')),
         const SizedBox(height: 12),
         TextField(
           controller: _password,
           obscureText: true,
-          decoration: InputDecoration(labelText: 'Kata laluan', helperText: hasPassword ? 'Kosongkan untuk kekalkan kata laluan sedia ada' : null, border: const OutlineInputBorder()),
+          decoration: InputDecoration(labelText: 'Kata laluan', helperText: hasPassword ? 'Kosongkan untuk kekalkan kata laluan sedia ada' : null),
         ),
         const SizedBox(height: 12),
-        TextField(controller: _from, decoration: const InputDecoration(labelText: 'Email penghantar', border: OutlineInputBorder())),
+        TextField(controller: _from, decoration: const InputDecoration(labelText: 'Email penghantar')),
         const SizedBox(height: 12),
-        TextField(controller: _fromName, decoration: const InputDecoration(labelText: 'Nama penghantar', border: OutlineInputBorder())),
+        TextField(controller: _fromName, decoration: const InputDecoration(labelText: 'Nama penghantar')),
         const SizedBox(height: 16),
         FilledButton(onPressed: _save, child: const Text('Simpan')),
         const Divider(height: 40),
         Text('Hantar email ujian', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         Row(children: [
-          Expanded(child: TextField(controller: _testTo, decoration: const InputDecoration(labelText: 'Ke alamat', border: OutlineInputBorder(), isDense: true))),
+          Expanded(child: TextField(controller: _testTo, decoration: const InputDecoration(labelText: 'Ke alamat', isDense: true))),
           const SizedBox(width: 12),
           OutlinedButton(onPressed: _test, child: const Text('Hantar ujian')),
         ]),
@@ -196,7 +196,7 @@ class _TemplatesTabState extends State<_TemplatesTab> {
             child: DropdownButtonFormField<int?>(
               initialValue: isDefaultOnly ? null : _batchId,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Untuk', border: OutlineInputBorder(), isDense: true),
+              decoration: const InputDecoration(labelText: 'Untuk', isDense: true),
               items: [
                 const DropdownMenuItem(value: null, child: Text('Default (semua batch)')),
                 for (final b in _batches) DropdownMenuItem(value: b['id'] as int, child: Text('Batch: ${b['title']}')),
@@ -214,7 +214,7 @@ class _TemplatesTabState extends State<_TemplatesTab> {
             child: DropdownButtonFormField<String>(
               initialValue: _type,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Jenis', border: OutlineInputBorder(), isDense: true),
+              decoration: const InputDecoration(labelText: 'Jenis', isDense: true),
               items: [for (final e in _types.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
               onChanged: (v) {
                 _type = v ?? 'invite';
@@ -234,9 +234,9 @@ class _TemplatesTabState extends State<_TemplatesTab> {
           style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 12),
-        TextField(controller: _subject, decoration: const InputDecoration(labelText: 'Subjek', border: OutlineInputBorder())),
+        TextField(controller: _subject, decoration: const InputDecoration(labelText: 'Subjek')),
         const SizedBox(height: 12),
-        TextField(controller: _body, minLines: 8, maxLines: 16, decoration: const InputDecoration(labelText: 'Kandungan (HTML)', alignLabelWithHint: true, border: OutlineInputBorder())),
+        TextField(controller: _body, minLines: 8, maxLines: 16, decoration: const InputDecoration(labelText: 'Kandungan (HTML)', alignLabelWithHint: true)),
         const SizedBox(height: 8),
         Text(
           _type == 'set_password' ? 'Pembolehubah: {{name}}, {{link}}' : 'Pembolehubah: {{name}}, {{batch_title}}, {{end_at}}, {{link}}',

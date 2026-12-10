@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../api.dart';
@@ -66,7 +66,7 @@ class _EmployeesViewState extends State<_EmployeesView> {
               child: TextField(
                 controller: _search,
                 onSubmitted: (_) => setState(() => _key++),
-                decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Cari nama / no / email', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Cari nama / no / email', isDense: true),
               ),
             ),
             SizedBox(
@@ -74,7 +74,7 @@ class _EmployeesViewState extends State<_EmployeesView> {
               child: DropdownButtonFormField<int?>(
                 initialValue: _dept,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Department', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Department', isDense: true),
                 items: [const DropdownMenuItem(value: null, child: Text('Semua')), for (final d in widget.departments) DropdownMenuItem(value: d['id'] as int, child: Text(d['name']))],
                 onChanged: (v) => setState(() {
                   _dept = v;
@@ -87,7 +87,7 @@ class _EmployeesViewState extends State<_EmployeesView> {
               child: DropdownButtonFormField<int?>(
                 initialValue: _pos,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Position', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Position', isDense: true),
                 items: [const DropdownMenuItem(value: null, child: Text('Semua')), for (final p in widget.positions) DropdownMenuItem(value: p['id'] as int, child: Text(p['name']))],
                 onChanged: (v) => setState(() {
                   _pos = v;

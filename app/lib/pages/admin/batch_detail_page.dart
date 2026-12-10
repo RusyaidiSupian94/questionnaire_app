@@ -1,7 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../api.dart';
+import '../../theme.dart';
 import '../../widgets.dart';
 import 'batches_page.dart';
 
@@ -113,7 +114,7 @@ class _QuestionsTab extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 8, top: 4),
               child: Row(children: [
-                Icon(o['isCorrect'] == true ? Icons.check_circle : Icons.circle_outlined, size: 16, color: o['isCorrect'] == true ? Colors.green : Colors.grey),
+                Icon(o['isCorrect'] == true ? Icons.check_circle : Icons.circle_outlined, size: 16, color: o['isCorrect'] == true ? context.appColors.success : Theme.of(context).colorScheme.outline),
                 const SizedBox(width: 8),
                 Expanded(child: Text(o['text'])),
                 if (scored && o['score'] != null) Text('${o['score']} markah'),
@@ -197,11 +198,11 @@ class _QuestionDialogState extends State<_QuestionDialog> {
         width: 620,
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            TextField(controller: _text, minLines: 2, maxLines: 4, decoration: const InputDecoration(labelText: 'Soalan', border: OutlineInputBorder())),
+            TextField(controller: _text, minLines: 2, maxLines: 4, decoration: const InputDecoration(labelText: 'Soalan')),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: _type,
-              decoration: const InputDecoration(labelText: 'Jenis jawapan', border: OutlineInputBorder()),
+              decoration: const InputDecoration(labelText: 'Jenis jawapan'),
               items: const [
                 DropdownMenuItem(value: 'single', child: Text('Pilih satu')),
                 DropdownMenuItem(value: 'multiple', child: Text('Pilih banyak')),
@@ -211,10 +212,10 @@ class _QuestionDialogState extends State<_QuestionDialog> {
             ),
             const SizedBox(height: 12),
             Row(children: [
-              Expanded(child: TextField(controller: _order, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Susunan', border: OutlineInputBorder()))),
+              Expanded(child: TextField(controller: _order, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Susunan'))),
               if (widget.scored) ...[
                 const SizedBox(width: 12),
-                Expanded(child: TextField(controller: _max, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Markah maksimum', border: OutlineInputBorder()))),
+                Expanded(child: TextField(controller: _max, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Markah maksimum'))),
               ],
             ]),
             SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text('Wajib dijawab'), value: _required, onChanged: (v) => setState(() => _required = v)),
@@ -238,10 +239,10 @@ class _QuestionDialogState extends State<_QuestionDialog> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(children: [
-                    Expanded(child: TextField(controller: _options[i].text, decoration: InputDecoration(labelText: 'Pilihan ${i + 1}', border: const OutlineInputBorder(), isDense: true))),
+                    Expanded(child: TextField(controller: _options[i].text, decoration: InputDecoration(labelText: 'Pilihan ${i + 1}', isDense: true))),
                     if (widget.scored) ...[
                       const SizedBox(width: 8),
-                      SizedBox(width: 90, child: TextField(controller: _options[i].score, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Markah', border: OutlineInputBorder(), isDense: true))),
+                      SizedBox(width: 90, child: TextField(controller: _options[i].score, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Markah', isDense: true))),
                       Tooltip(
                         message: 'Jawapan betul',
                         child: Checkbox(value: _options[i].correct, onChanged: (v) => setState(() => _options[i].correct = v ?? false)),

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../api.dart';
 import '../../widgets.dart';
@@ -60,7 +60,7 @@ class _ReportsPageState extends State<ReportsPage> {
               child: DropdownButtonFormField<int>(
                 initialValue: _batchId,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Batch', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Batch', isDense: true),
                 items: [for (final b in _batches) DropdownMenuItem(value: b['id'] as int, child: Text(b['title']))],
                 onChanged: (v) => setState(() {
                   _batchId = v;
@@ -73,7 +73,7 @@ class _ReportsPageState extends State<ReportsPage> {
               child: DropdownButtonFormField<int?>(
                 initialValue: _dept,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Department', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Department', isDense: true),
                 items: [const DropdownMenuItem(value: null, child: Text('Semua')), for (final d in _departments) DropdownMenuItem(value: d['id'] as int, child: Text(d['name']))],
                 onChanged: (v) => setState(() {
                   _dept = v;
@@ -86,7 +86,7 @@ class _ReportsPageState extends State<ReportsPage> {
               child: DropdownButtonFormField<int?>(
                 initialValue: _pos,
                 isExpanded: true,
-                decoration: const InputDecoration(labelText: 'Position', border: OutlineInputBorder(), isDense: true),
+                decoration: const InputDecoration(labelText: 'Position', isDense: true),
                 items: [const DropdownMenuItem(value: null, child: Text('Semua')), for (final p in _positions) DropdownMenuItem(value: p['id'] as int, child: Text(p['name']))],
                 onChanged: (v) => setState(() {
                   _pos = v;

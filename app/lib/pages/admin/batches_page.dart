@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../../api.dart';
 import '../../widgets.dart';
@@ -52,7 +52,7 @@ class _BatchesPageState extends State<BatchesPage> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const Text('Soalan dan pilihan jawapan disalin. Penerima dan jawapan tidak disalin. Batch baharu berstatus draf.', style: TextStyle(fontSize: 12)),
                 const SizedBox(height: 12),
-                TextField(controller: title, decoration: const InputDecoration(labelText: 'Tajuk batch baharu', border: OutlineInputBorder())),
+                TextField(controller: title, decoration: const InputDecoration(labelText: 'Tajuk batch baharu')),
                 const SizedBox(height: 12),
                 DateTimeField(label: 'Tarikh mula (pilihan)', value: start, onChanged: (v) => setSt(() => start = v)),
                 const SizedBox(height: 12),
@@ -142,9 +142,9 @@ class _BatchFormState extends State<BatchForm> {
   Widget build(BuildContext context) {
     final editing = widget.initial != null;
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      TextField(controller: _title, decoration: const InputDecoration(labelText: 'Tajuk', border: OutlineInputBorder())),
+      TextField(controller: _title, decoration: const InputDecoration(labelText: 'Tajuk')),
       const SizedBox(height: 12),
-      TextField(controller: _desc, minLines: 2, maxLines: 5, decoration: const InputDecoration(labelText: 'Penerangan', border: OutlineInputBorder())),
+      TextField(controller: _desc, minLines: 2, maxLines: 5, decoration: const InputDecoration(labelText: 'Penerangan')),
       const SizedBox(height: 12),
       DateTimeField(label: 'Tarikh mula', value: _start, onChanged: (v) => setState(() => _start = v)),
       const SizedBox(height: 12),
@@ -159,7 +159,7 @@ class _BatchFormState extends State<BatchForm> {
       if (editing)
         DropdownButtonFormField<String>(
           initialValue: _status,
-          decoration: const InputDecoration(labelText: 'Status', border: OutlineInputBorder()),
+          decoration: const InputDecoration(labelText: 'Status'),
           items: const [
             DropdownMenuItem(value: 'draft', child: Text('Draf')),
             DropdownMenuItem(value: 'active', child: Text('Aktif (boleh dijawab)')),
