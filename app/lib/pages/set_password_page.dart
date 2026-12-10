@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
-/// Opened from the "set your password" email: /#/set-password/<token>
+/// Opened from the "set your password" email: /#/set-password/token
 class SetPasswordPage extends StatefulWidget {
   final String token;
   const SetPasswordPage({super.key, required this.token});
