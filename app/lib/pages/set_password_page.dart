@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../api.dart';
+import '../theme.dart';
 import '../widgets.dart';
 
-/// Opened from the "set your password" email: /#/set-password/"token"
+/// Opened from the "set your password" email: /#/set-password/<token>
 class SetPasswordPage extends StatefulWidget {
   final String token;
   const SetPasswordPage({super.key, required this.token});
@@ -44,7 +45,7 @@ class _SetPasswordPageState extends State<SetPasswordPage> {
               padding: const EdgeInsets.all(24),
               child: _done
                   ? Column(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.check_circle, color: Colors.green, size: 48),
+                      Icon(Icons.check_circle, color: context.appColors.success, size: 48),
                       const SizedBox(height: 12),
                       const Text('Kata laluan telah ditetapkan.'),
                       const SizedBox(height: 16),
@@ -56,9 +57,9 @@ class _SetPasswordPageState extends State<SetPasswordPage> {
                   : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       Text('Tetapkan kata laluan', style: Theme.of(context).textTheme.titleLarge, textAlign: TextAlign.center),
                       const SizedBox(height: 20),
-                      TextField(controller: _pw, obscureText: true, decoration: const InputDecoration(labelText: 'Kata laluan baru (min 8 aksara)', border: OutlineInputBorder())),
+                      TextField(controller: _pw, obscureText: true, decoration: const InputDecoration(labelText: 'Kata laluan baru (min 8 aksara)')),
                       const SizedBox(height: 12),
-                      TextField(controller: _confirm, obscureText: true, onSubmitted: (_) => _submit(), decoration: const InputDecoration(labelText: 'Sahkan kata laluan', border: OutlineInputBorder())),
+                      TextField(controller: _confirm, obscureText: true, onSubmitted: (_) => _submit(), decoration: const InputDecoration(labelText: 'Sahkan kata laluan')),
                       const SizedBox(height: 20),
                       FilledButton(onPressed: _busy ? null : _submit, child: const Text('Simpan')),
                     ]),

@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../api.dart';
+import '../theme.dart';
 import '../widgets.dart';
 
 /// The form is built entirely from the questions returned by the API (single, multiple, text).
@@ -99,6 +100,7 @@ class _RespondPageState extends State<RespondPage> {
       appBar: AppBar(
         title: Text(_data == null ? 'Soal selidik' : _data!['batch']['title']),
         actions: [
+          const ThemeToggleButton(),
           IconButton(tooltip: 'Utama', icon: const Icon(Icons.home), onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false)),
           IconButton(tooltip: 'Log keluar', icon: const Icon(Icons.logout), onPressed: s.logout),
         ],
@@ -126,9 +128,9 @@ class _RespondPageState extends State<RespondPage> {
             Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(d['batch']['description'])),
           Text('Tarikh tutup: ${fmtDate(d['batch']['endAt'])}', style: Theme.of(context).textTheme.bodySmall),
           if (submitted)
-            const Card(color: Color(0xFFE8F5E9), child: ListTile(leading: Icon(Icons.check_circle, color: Colors.green), title: Text('Jawapan anda telah dihantar. Anda boleh mengubahnya selagi batch masih dibuka.'))),
+            const Notice(kind: NoticeKind.success, text: 'Jawapan anda telah dihantar. Anda boleh mengubahnya selagi batch masih dibuka.'),
           if (!canEdit)
-            const Card(color: Color(0xFFFFF3E0), child: ListTile(leading: Icon(Icons.lock), title: Text('Batch ini tidak lagi menerima jawapan.'))),
+            const Notice(kind: NoticeKind.warning, text: 'Batch ini tidak lagi menerima jawapan.'),
           if (_problems.isNotEmpty)
             Card(
               color: Theme.of(context).colorScheme.errorContainer,
@@ -161,7 +163,7 @@ class _RespondPageState extends State<RespondPage> {
         minLines: 3,
         maxLines: 8,
         maxLength: 4000,
-        decoration: const InputDecoration(border: OutlineInputBorder()),
+        decoration: const InputDecoration(),
       );
     } else if (type == 'single') {
       final current = _selected[qid]!.isEmpty ? null : _selected[qid]!.first;

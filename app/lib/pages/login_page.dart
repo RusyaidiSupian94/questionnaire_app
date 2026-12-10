@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../api.dart';
+import '../theme.dart';
 import '../widgets.dart';
 
 class LoginPage extends StatefulWidget {
@@ -42,6 +43,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(actions: const [ThemeToggleButton()], backgroundColor: Colors.transparent, shape: const Border()),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),
@@ -57,7 +59,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: _email,
                     autofillHints: const [AutofillHints.username],
                     keyboardType: TextInputType.emailAddress,
-                    decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(labelText: 'Email'),
                   ),
                   const SizedBox(height: 12),
                   TextField(
@@ -65,7 +67,7 @@ class _LoginPageState extends State<LoginPage> {
                     obscureText: true,
                     autofillHints: const [AutofillHints.password],
                     onSubmitted: (_) => _login(),
-                    decoration: const InputDecoration(labelText: 'Kata laluan', border: OutlineInputBorder()),
+                    decoration: const InputDecoration(labelText: 'Kata laluan'),
                   ),
                   const SizedBox(height: 20),
                   FilledButton(
