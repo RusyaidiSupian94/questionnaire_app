@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import 'api.dart';
+import 'theme.dart';
 
 /// Shows a SnackBar. Errors use the theme's error colour and stay a little longer.
 void showMsg(BuildContext context, String message, {bool error = false}) {
@@ -24,10 +25,10 @@ Future<void> alertBox(
   String icon = 'info',
 }) async {
   final (iconData, color) = switch (icon) {
-    'success' => (Icons.check_circle, Colors.green),
+    'success' => (Icons.check_circle, context.appColors.success),
     'error' => (Icons.error, Theme.of(context).colorScheme.error),
-    'warning' => (Icons.warning_amber_rounded, Colors.orange),
-    _ => (Icons.info, Theme.of(context).colorScheme.primary),
+    'warning' => (Icons.warning_amber_rounded, context.appColors.warning),
+    _ => (Icons.info, context.appColors.info),
   };
   await showDialog<void>(
     context: context,
@@ -65,7 +66,7 @@ Future<bool> confirmDialog(BuildContext context, String message, {String okLabel
   final res = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      icon: Icon(danger ? Icons.warning_amber_rounded : Icons.help_outline, color: danger ? Colors.orange : null, size: 36),
+      icon: Icon(danger ? Icons.warning_amber_rounded : Icons.help_outline, color: danger ? c.appColors.warning : null, size: 36),
       content: Text(message, textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
@@ -189,7 +190,6 @@ class DateTimeField extends StatelessWidget {
       child: InputDecorator(
         decoration: InputDecoration(
           labelText: label,
-          border: const OutlineInputBorder(),
           suffixIcon: value == null
               ? const Icon(Icons.event)
               : IconButton(icon: const Icon(Icons.clear), onPressed: () => onChanged(null)),
@@ -218,16 +218,45 @@ class StatusChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final color = switch (status) {
-      'active' || 'submitted' || 'sent' => Colors.green,
-      'closed' => Colors.grey,
+      'active' || 'submitted' || 'sent' => context.appColors.success,
+      'closed' => scheme.onSurfaceVariant,
       'failed' => scheme.error,
-      _ => Colors.orange,
+      _ => context.appColors.warning,
     };
     return Chip(
-      label: Text(_labels[status] ?? status, style: const TextStyle(fontSize: 12)),
-      backgroundColor: color.withValues(alpha: 0.15),
-      side: BorderSide(color: color.withValues(alpha: 0.4)),
+      label: Text(_labels[status] ?? status, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
+      backgroundColor: color.withValues(alpha: 0.12),
+      side: BorderSide.none,
       visualDensity: VisualDensity.compact,
+    );
+  }
+}
+
+enum NoticeKind { success, warning, info }
+
+/// Coloured banner for page-level messages. Colours come from the theme.
+class Notice extends StatelessWidget {
+  final NoticeKind kind;
+  final String text;
+  const Notice({super.key, required this.kind, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.appColors;
+    final (bg, fg, icon) = switch (kind) {
+      NoticeKind.success => (c.successContainer, c.success, Icons.check_circle_outline),
+      NoticeKind.warning => (c.warningContainer, c.warning, Icons.lock_outline),
+      NoticeKind.info => (c.infoContainer, c.info, Icons.info_outline),
+    };
+    return Container(
+      margin: const EdgeInsets.only(top: 8, bottom: 4),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTheme.radius)),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(icon, color: fg, size: 20),
+        const SizedBox(width: 10),
+        Expanded(child: Text(text, style: TextStyle(color: fg, fontWeight: FontWeight.w500))),
+      ]),
     );
   }
 }
