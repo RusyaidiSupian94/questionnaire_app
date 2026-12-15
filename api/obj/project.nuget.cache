@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "AikCKHLEt+A=",
+  "dgSpecHash": "MdoTxC+hM0c=",
   "success": true,
   "projectFilePath": "/workspaces/questionnaire_app/api/api.csproj",
   "expectedPackageFiles": [
@@ -33,5 +33,18 @@
     "/home/vscode/.nuget/packages/system.identitymodel.tokens.jwt/8.19.2/system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512",
     "/home/vscode/.nuget/packages/system.security.cryptography.pkcs/10.0.13/system.security.cryptography.pkcs.10.0.13.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
+      "projectPath": "/workspaces/questionnaire_app/api/api.csproj",
+      "warningLevel": 1,
+      "filePath": "/workspaces/questionnaire_app/api/api.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
